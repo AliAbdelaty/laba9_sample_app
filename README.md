@@ -5,8 +5,10 @@ This is the sample application for the
 Learn Web Development with Rails*](https://www.railstutorial.org/)
 by [Michael Hartl](https://www.michaelhartl.com/).
 
-Lab 8: the app is finished up to the end of **Chapter 8, "Basic Login"**
-(signup from Chapter 7, plus login with a temporary session, logout, layout links that change when logged in, an Account dropdown and a mobile hamburger menu). It runs on Ruby 2.2.6 + Rails 5.0.1.
+Lab 9: the app is finished up to the end of Chapter 9, "Advanced Login" (everything from Chapter 8, plus
+persistent "remember me" sessions with an encrypted user id cookie and a hashed remember token, logging out
+that forgets the user, a "Remember me" checkbox, a session token against session replay, and tests for all
+of it: 33 tests, 0 failures). It runs on Ruby 2.2.6 + Rails 5.0.1.
 
 ## License
 
