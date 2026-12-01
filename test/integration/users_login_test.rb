@@ -1,7 +1,8 @@
 require "test_helper"
 
 # Refactored login/logout tests (Listing 8.48, exercise 8.3.2),
-# including the valid email / invalid password case (Listing 8.38).
+# including the valid email / invalid password case (Listing 8.38)
+# and the Chapter 9 tests (Listings 9.15, 9.27, 9.30).
 class UsersLogin < ActionDispatch::IntegrationTest
 
   def setup
@@ -74,5 +75,29 @@ class LogoutTest < Logout
     assert_select "a[href=?]", login_path
     assert_select "a[href=?]", logout_path,      count: 0
     assert_select "a[href=?]", user_path(@user), count: 0
+  end
+
+  # Listing 9.15: simulate a user clicking logout in a second window.
+  test "should still work after logout in second window" do
+    delete logout_path
+    assert_redirected_to root_url
+  end
+end
+
+# Listing 9.27 with the improved test from exercise 9.3.1 (Listing 9.30)
+class RememberingTest < UsersLogin
+
+  test "login with remembering" do
+    log_in_as(@user, remember_me: '1')
+    assert_not cookies[:remember_token].blank?
+    assert_equal cookies[:remember_token], assigns(:user).remember_token
+  end
+
+  test "login without remembering" do
+    # Log in to set the cookie.
+    log_in_as(@user, remember_me: '1')
+    # Log in again and verify that the cookie is deleted.
+    log_in_as(@user, remember_me: '0')
+    assert cookies[:remember_token].blank?
   end
 end
