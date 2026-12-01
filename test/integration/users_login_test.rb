@@ -85,12 +85,14 @@ class LogoutTest < Logout
 end
 
 # Listing 9.27 with the improved test from exercise 9.3.1 (Listing 9.30)
+# In Rails 5.0 integration tests `cookies` is a Rack::Test cookie jar,
+# which only understands string keys ('remember_token', not :remember_token).
 class RememberingTest < UsersLogin
 
   test "login with remembering" do
     log_in_as(@user, remember_me: '1')
-    assert_not cookies[:remember_token].blank?
-    assert_equal cookies[:remember_token], assigns(:user).remember_token
+    assert_not cookies['remember_token'].blank?
+    assert_equal cookies['remember_token'], assigns(:user).remember_token
   end
 
   test "login without remembering" do
@@ -98,6 +100,6 @@ class RememberingTest < UsersLogin
     log_in_as(@user, remember_me: '1')
     # Log in again and verify that the cookie is deleted.
     log_in_as(@user, remember_me: '0')
-    assert cookies[:remember_token].blank?
+    assert_empty cookies['remember_token']
   end
 end
